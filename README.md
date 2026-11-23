@@ -2,12 +2,11 @@
 
 Engine wrapper for the [Evolink.AI](https://evolink.ai) API.
 
-Part of the [studiolot](https://github.com/vivid-allusion/studiolot) Generator /
-Engine / SDK architecture. This repo wraps the Evolink.AI REST API behind the
+Part of the Helmer Generator / Engine architecture (the `helmer-transceiver` repo). This repo wraps the Evolink.AI REST API behind the
 uniform interface that Generators (Image Generator, Video Generator, etc.) call.
 The Generator never talks to Evolink.AI directly — it calls this Engine.
 
-See `docs/architecture/ENGINE_CONTRACT.md` in the studiolot repo for the full
+See `docs/architecture/ENGINE_CONTRACT.md` in the `helmer-transceiver` repo for the full
 interface contract.
 
 ## Quick start
@@ -111,7 +110,7 @@ engine-evolink/
 ├── __init__.py          ← re-exports Engine, InputFile, OutputFile, etc.
 ├── engine.py            ← Engine class — all Evolink.AI API calls live here
 ├── datatypes.py         ← InputFile, OutputFile, ProgressEvent, EngineError
-├── metadata.py          ← zero-dependency constants (studiolot imports this)
+├── metadata.py          ← zero-dependency constants (the Transceiver imports this)
 ├── endpoints/
 │   ├── IMG-Models/      ← image model TOML definitions (8 models)
 │   ├── VID-Models/      ← video model TOML definitions (6 models)
@@ -123,7 +122,7 @@ engine-evolink/
 └── README.md
 ```
 
-See `docs/architecture/ENGINE_CONTRACT.md` §6 in studiolot.
+See `docs/architecture/ENGINE_CONTRACT.md` §6 in the `helmer-transceiver` repo.
 
 ## License
 
