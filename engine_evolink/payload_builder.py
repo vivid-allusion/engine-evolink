@@ -68,6 +68,8 @@ class EvolinkPayloadBuilder:
         for key, value in params.items():
             if key in skips:
                 continue
+            if value is None or (isinstance(value, str) and not value.strip()):
+                continue
             if isinstance(key, str) and "." in key:
                 head, tail = key.split(".", 1)
                 bucket = out.setdefault(head, {})
