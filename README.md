@@ -2,11 +2,11 @@
 
 Engine wrapper for the [Evolink.AI](https://evolink.ai) API.
 
-Part of the Helmer Generator / Engine architecture (the `helmer-transceiver` repo). This repo wraps the Evolink.AI REST API behind the
+Part of the host app's Generator / Engine architecture (see the Transceiver's engine contract). This repo wraps the Evolink.AI REST API behind the
 uniform interface that Generators (Image Generator, Video Generator, etc.) call.
 The Generator never talks to Evolink.AI directly — it calls this Engine.
 
-See `docs/architecture/ENGINE_CONTRACT.md` in the `helmer-transceiver` repo for the full
+See the Transceiver's engine contract for the full
 interface contract.
 
 ## Quick start
@@ -122,7 +122,7 @@ engine-evolink/
 └── README.md
 ```
 
-See `docs/architecture/ENGINE_CONTRACT.md` §6 in the `helmer-transceiver` repo.
+See §6 of the engine contract.
 
 ## License
 

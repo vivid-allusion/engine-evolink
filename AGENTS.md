@@ -1,12 +1,12 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the Helmer ecosystem. It wraps the
+This repo is an **Engine** in the host app's ecosystem. It wraps the
 **Evolink.AI** API and exposes a uniform interface that Generators call.
 
 ### The layers
 
 ```
-Helmer / Transceiver → Generator → **Evolink.AI Engine** → Provider API
+Host app / Transceiver → Generator → **Evolink.AI Engine** → Provider API
 ```
 
 Generators like Image Generator and Video Generator are SDK-agnostic. They
@@ -68,6 +68,6 @@ Generators find this Engine via `engine_loader.py`:
 
 ### Reference
 
-Full contract: `docs/architecture/ENGINE_CONTRACT.md` in the `helmer-transceiver` repo
+Full contract: the Transceiver's engine contract
 
 Session history: [docs/HISTORY.md](docs/HISTORY.md)
