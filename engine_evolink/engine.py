@@ -1,10 +1,13 @@
 import importlib
 import os
+import ssl
 import time
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
+
+import certifi
 
 from .datatypes import EngineError, InputFile, OutputFile, ProgressEvent
 from .error_log import error_result
@@ -249,7 +252,7 @@ class Engine(EvolinkPayloadBuilder):
             if not isinstance(url, str):
                 continue
             self._emit(f"{prefix} ⬇️  Downloading...")
-            with urllib.request.urlopen(url, timeout=300) as stream:
+            with urllib.request.urlopen(url, timeout=300, context=ssl.create_default_context(cafile=certifi.where())) as stream:
                 data = stream.read()
             ext = self._sniff_extension(data, media_type)
             suffix = "" if len(urls) == 1 else f"_{i}"
