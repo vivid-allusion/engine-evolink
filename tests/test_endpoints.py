@@ -97,3 +97,23 @@ def test_general_reference_param_only_on_image_start_models():
             if "reference_param" in general:
                 assert ep["id"] in allowed, f"{ep['id']}: unexpected reference_param"
                 assert general["reference_param"] == "image_start"
+
+
+def test_image_size_settings_are_selects():
+    ratios = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "9:21"]
+    gpt = ["1:1", "1:2", "2:1", "1:3", "3:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "9:21", "21:9"]
+    expected = {
+        "seedream-5.5": ratios,
+        "seedream-5.0-pro": ratios,
+        "qwen-image-3.0-pro": ratios,
+        "gpt-image-2": gpt,
+    }
+    import tomllib
+    from pathlib import Path
+
+    root = Path(__file__).parent.parent / "engine_evolink" / "endpoints" / "IMG-Models"
+    for name, values in expected.items():
+        size = tomllib.loads((root / f"{name}.toml").read_text())["params"]["size"]
+        assert size["type"] == "select"
+        assert size["default"] == "auto"
+        assert [o["value"] for o in size["options"]] == ["auto", *values]

@@ -7,10 +7,24 @@ description = "Doubao Seedream 5.5. Text-to-image and image-to-image. Asynchrono
 
 [params.size]
 label = "Aspect Ratio"
-type = "text"
+type = "select"
 default = "auto"
 optional = true
-description = "Aspect ratio of the generated image (e.g. 16:9, 1:1, 9:16) or auto"
+description = "Aspect ratio of the generated image, or auto"
+options = [
+  { value = "auto", label = "Auto" },
+  { value = "1:1", label = "1:1 · Square" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16 · Vertical" },
+  { value = "16:9", label = "16:9 · Widescreen" },
+  { value = "21:9", label = "21:9 · Ultrawide" },
+  { value = "9:21", label = "9:21 · Tall vertical" },
+]
 
 [params.quality]
 label = "Quality"

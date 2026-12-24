@@ -7,10 +7,28 @@ description = "OpenAI GPT Image 2. Text-to-image and image-to-image/editing with
 
 [params.size]
 label = "Aspect Ratio"
-type = "text"
+type = "select"
 default = "auto"
 optional = true
-description = "Output size/aspect ratio (e.g. 1024x1024, 16:9) or auto"
+description = "Aspect ratio of the generated image, or auto"
+options = [
+  { value = "auto", label = "Auto" },
+  { value = "1:1", label = "1:1 · Square" },
+  { value = "1:2", label = "1:2" },
+  { value = "2:1", label = "2:1" },
+  { value = "1:3", label = "1:3" },
+  { value = "3:1", label = "3:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16 · Vertical" },
+  { value = "16:9", label = "16:9 · Widescreen" },
+  { value = "9:21", label = "9:21 · Tall vertical" },
+  { value = "21:9", label = "21:9 · Ultrawide" },
+]
 
 [params.resolution]
 label = "Resolution"
