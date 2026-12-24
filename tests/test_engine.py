@@ -372,7 +372,7 @@ class TestEngineChat:
             chat_resp = MagicMock(ok=True)
             chat_resp.json.return_value = {"choices": [{"message": {"content": "hello world"}}]}
             mock_session.post.return_value = chat_resp
-            full_profile = {"endpoint": "deepseek-v4-flash", "media_type": media_type}
+            full_profile = {"endpoint": "deepseek-v4.1-flash-1017", "media_type": media_type}
             full_profile.update(profile or {})
             with patch.dict("os.environ", {"EVOLINK_API_KEY": "test-key"}):
                 engine = Engine(full_profile, tmp_path, on_progress=on_progress)
@@ -385,7 +385,7 @@ class TestEngineChat:
         assert results[0].path.suffix == ".txt"
         assert results[0].path.read_text(encoding="utf-8") == "hello world"
         payload = session.post.call_args.kwargs["json"]
-        assert payload["model"] == "deepseek-v4-flash"
+        assert payload["model"] == "deepseek-v4.1-flash-1017"
         assert payload["messages"] == [{"role": "user", "content": "test"}]
         assert session.post.call_args.args[0].endswith("/v1/chat/completions")
 
@@ -398,7 +398,7 @@ class TestEngineChat:
             chat_resp = MagicMock(ok=True)
             chat_resp.json.return_value = {"choices": [{"message": {"content": "hello world"}}]}
             mock_session.post.return_value = chat_resp
-            full_profile = {"endpoint": "deepseek-v4-flash-vision-exp", "media_type": "vision"}
+            full_profile = {"endpoint": "deepseek-v4.1-flash-1017", "media_type": "vision"}
             with patch.dict("os.environ", {"EVOLINK_API_KEY": "test-key"}):
                 engine = Engine(full_profile, tmp_path)
                 results = engine.run(
@@ -428,7 +428,7 @@ class TestEngineChat:
             error_resp = MagicMock(ok=False, status_code=429)
             error_resp.json.return_value = {"error": {"message": "Rate limit exceeded"}}
             mock_session.post.return_value = error_resp
-            full_profile = {"endpoint": "deepseek-v4-flash", "media_type": "text"}
+            full_profile = {"endpoint": "deepseek-v4.1-flash-1017", "media_type": "text"}
             with patch.dict("os.environ", {"EVOLINK_API_KEY": "test-key"}):
                 engine = Engine(full_profile, tmp_path)
                 results = engine.run([InputFile(path=Path("b.md"), prompt="test")])
@@ -440,7 +440,7 @@ class TestEngineChat:
             chat_resp = MagicMock(ok=True)
             chat_resp.json.return_value = {"choices": [{"message": {"content": ""}}]}
             mock_session.post.return_value = chat_resp
-            full_profile = {"endpoint": "deepseek-v4-flash", "media_type": "text"}
+            full_profile = {"endpoint": "deepseek-v4.1-flash-1017", "media_type": "text"}
             with patch.dict("os.environ", {"EVOLINK_API_KEY": "test-key"}):
                 engine = Engine(full_profile, tmp_path)
                 results = engine.run([InputFile(path=Path("b.md"), prompt="test")])

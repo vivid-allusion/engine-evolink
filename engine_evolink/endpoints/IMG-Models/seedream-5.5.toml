@@ -1,15 +1,9 @@
-id = "seedream-4.5"
-label = "Seedream 4.5"
+id = "seedream-5.5"
+label = "Seedream 5.5"
 category = "IMG"
 platform = "evolink"
-endpoint = "doubao-seedream-4.5"
-description = "Doubao Seedream 4.5. Text-to-image and image-to-image. Asynchronous task API; reference images via image_urls."
-
-[params.n]
-label = "Number of Images"
-type = "integer"
-default = 1
-optional = true
+endpoint = "doubao-seedream-5.5"
+description = "Doubao Seedream 5.5. Text-to-image and image-to-image. Asynchronous task API; reference images via image_urls."
 
 [params.size]
 label = "Aspect Ratio"
@@ -23,8 +17,10 @@ label = "Quality"
 type = "select"
 default = "2K"
 options = [
+  { value = "1K", label = "1K" },
+  { value = "1.5K", label = "1.5K" },
   { value = "2K", label = "2K · Standard" },
-  { value = "4K", label = "4K · High Quality" },
+  { value = "3K", label = "3K · High Quality" },
 ]
 
 [params.prompt_priority]

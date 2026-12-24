@@ -1,9 +1,9 @@
-id = "deepseek-v4-flash"
-label = "DeepSeek V4 Flash"
+id = "deepseek-v4.1-flash-1017"
+label = "DeepSeek V4.1 Flash"
 category = "TXT"
 platform = "evolink"
-endpoint = "deepseek-v4-flash"
-description = "DeepSeek V4 Flash. Fast general-purpose LLM with 1M context, 384K max output, tool calling and JSON mode. OpenAI-compatible chat completions (synchronous)."
+endpoint = "deepseek-v4.1-flash-1017"
+description = "DeepSeek V4.1 Flash. Fast general-purpose LLM with 1M context, 384K max output, tool calling and JSON mode. OpenAI-compatible chat completions (synchronous)."
 
 [params."thinking.type"]
 label = "Thinking Mode"

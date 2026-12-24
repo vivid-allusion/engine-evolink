@@ -1,9 +1,9 @@
-id = "deepseek-v4-flash-vision-exp"
-label = "DeepSeek V4 Flash Vision (Experimental)"
+id = "deepseek-v4.1-flash-1017-vision"
+label = "DeepSeek V4.1 Flash Vision"
 category = "VISION"
 platform = "evolink"
-endpoint = "deepseek-v4-flash-vision-exp"
-description = "DeepSeek V4 Flash Vision (experimental). Native multimodal — accepts mixed text and images in one message, multiple images supported. OpenAI-compatible chat completions (synchronous)."
+endpoint = "deepseek-v4.1-flash-1017"
+description = "DeepSeek V4.1 Flash Vision. Native multimodal — accepts mixed text and images in one message, multiple images supported. OpenAI-compatible chat completions (synchronous)."
 
 [params."thinking.type"]
 label = "Thinking Mode"
