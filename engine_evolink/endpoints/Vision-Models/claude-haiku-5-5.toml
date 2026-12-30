@@ -1,0 +1,45 @@
+id = "claude-haiku-5-5-vision"
+label = "claude-haiku-5-5"
+category = "VISION"
+platform = "evolink"
+endpoint = "claude-haiku-5-5"
+description = "Anthropic claude-haiku-5-5 via Evolink.AI. Messages API (synchronous), accepts pictures."
+
+[params.max_tokens]
+label = "Max Output Tokens"
+type = "integer"
+min = 1
+default = 4096
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+min = 0
+max = 1
+optional = true
+
+[params.top_p]
+label = "Top P"
+type = "number"
+min = 0
+max = 1
+optional = true
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+min = 0
+optional = true
+
+[params."output_config.effort"]
+label = "Effort"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "max", label = "max" },
+]
+default = "high"
+optional = true

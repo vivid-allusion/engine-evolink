@@ -29,6 +29,12 @@ class EvolinkPayloadBuilder:
             messages.append({"role": "user", "content": prompt})
         return messages
 
+    def _build_claude_messages(self, prompt: str, item: InputFile, media_type: str) -> list[dict]:
+        if media_type != "vision" or not item.reference_urls:
+            return [{"role": "user", "content": prompt}]
+        blocks: list[dict] = [{"type": "image", "source": {"type": "url", "url": url}} for url in item.reference_urls]
+        return [{"role": "user", "content": [*blocks, {"type": "text", "text": prompt}]}]
+
     def _build_task_payload(self, params: dict, prompt: str, item: InputFile, endpoint: str) -> dict:
         payload = self._split_nested(params, {"prompt_prefix", "prompt_suffix"})
         payload["model"] = endpoint

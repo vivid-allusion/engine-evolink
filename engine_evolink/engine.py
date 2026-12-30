@@ -214,9 +214,14 @@ class Engine(EvolinkPayloadBuilder):
     ) -> str:
         body = self._split_nested(params, {"prompt_prefix", "prompt_suffix"})
         body["model"] = endpoint
-        body["messages"] = self._build_messages(prompt, item, media_type)
+        claude = endpoint.startswith("claude-")
+        body["messages"] = self._build_claude_messages(prompt, item, media_type) if claude else self._build_messages(prompt, item, media_type)
+        if claude:
+            body.setdefault("max_tokens", 4096)
         if made is not None:
             made["request"] = body
+        if claude:
+            return self._post_claude(session, body)
         response = session.post(f"{self._base_url}/v1/chat/completions", json=body, timeout=120)
         if not response.ok:
             raise RuntimeError(self._error_text(response, f"Evolink.AI HTTP {response.status_code}"))
@@ -227,6 +232,16 @@ class Engine(EvolinkPayloadBuilder):
             raise RuntimeError("No content in Evolink.AI chat response") from None
         if not content:
             raise RuntimeError("Empty content in Evolink.AI chat response")
+        return content
+
+    def _post_claude(self, session, body: dict) -> str:
+        response = session.post(f"{self._base_url}/v1/messages", json=body, timeout=120)
+        if not response.ok:
+            raise RuntimeError(self._error_text(response, f"Evolink.AI HTTP {response.status_code}"))
+        blocks = response.json().get("content") or []
+        content = "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
+        if not content:
+            raise RuntimeError("No text in Evolink.AI messages response")
         return content
 
     def _save_results(

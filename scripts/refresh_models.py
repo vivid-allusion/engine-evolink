@@ -1,4 +1,5 @@
-"""Rewrite IMG-Models and VID-Models from Evolink's image and video API reference.
+"""Rewrite IMG-Models and VID-Models from Evolink's image and video API reference, and the Claude files of
+TXT-Models and Vision-Models from its Anthropic Messages API reference.
 
     python scripts/refresh_models.py                # fetches evolink.ai's public docs (no key); models already listed count as sold
     python scripts/refresh_models.py --docs DIR     # reads DIR/docs/llms.txt, DIR/pricing.json and the files it lists
@@ -23,6 +24,16 @@ SITE = "https://evolink.ai"
 PLAIN = {"string", "integer", "number", "boolean"}
 NOT_SETTINGS = {"model", "prompt", "callback_url", "model_params", "task_id", "image_start", "image_end"}
 KEPT = ("hidden", "optional", "description", "note")
+CLAUDE_DOC = "docs/en/api-manual/language-series/claude/claude-messages-api.json"
+CLAUDE_DIRS = {"TXT": ENDPOINTS / "TXT-Models", "VISION": ENDPOINTS / "Vision-Models"}
+# Only these settings make one saved answer; max_tokens is required by Evolink, so it starts filled.
+CLAUDE_SETTINGS = {
+    "max_tokens": {"label": "Max Output Tokens", "default": 4096},
+    "temperature": {"label": "Temperature", "optional": True},
+    "top_p": {"label": "Top P", "optional": True},
+    "top_k": {"label": "Top K", "optional": True},
+    "output_config.effort": {"label": "Effort", "default": "high", "optional": True},
+}
 
 
 def reader(folder: Path | None):
@@ -133,14 +144,38 @@ def render(category: str, endpoint: str, doc: dict, old: dict) -> tuple[str, str
     if general:
         lines += ["", "[general]", *(f"{k} = {value(v)}" for k, v in general.items())]
     for name, spec in settings(props, nested).items():
-        p = param(name, spec, old.get("params", {}).get(name, {}))
-        lines += ["", f"[params.{value(name) if '.' in name else name}]"]
-        for key, v in p.items():
-            if key == "options":
-                lines += ["options = [", *(f"  {{ value = {value(o['value'])}, label = {value(o['label'])} }}," for o in v), "]"]
-            else:
-                lines.append(f"{key} = {value(v)}")
+        lines += param_lines(name, param(name, spec, old.get("params", {}).get(name, {})))
     return ident, "\n".join(lines) + "\n"
+
+
+def param_lines(name: str, p: dict) -> list[str]:
+    lines = ["", f"[params.{value(name) if '.' in name else name}]"]
+    for key, v in p.items():
+        if key == "options":
+            lines += ["options = [", *(f"  {{ value = {value(o['value'])}, label = {value(o['label'])} }}," for o in v), "]"]
+        else:
+            lines.append(f"{key} = {value(v)}")
+    return lines
+
+
+def claude_models(read, sold: set[str]) -> tuple[dict, list[str]]:
+    """(the Messages API reference, its models Evolink sells)."""
+    doc = json.loads(read(CLAUDE_DOC))
+    return doc, [m for m in resolve(doc, body(doc)["properties"]["model"])["enum"] if m in sold]
+
+
+def render_claude(category: str, endpoint: str, doc: dict, old: dict) -> tuple[str, str]:
+    props = {k: resolve(doc, v) for k, v in body(doc)["properties"].items()}
+    effort = resolve(doc, props["output_config"]["properties"]["effort"])
+    specs = {**props, "output_config.effort": {**effort, "enum": [e for e in effort["enum"] if e]}}
+    vision = category == "VISION"
+    ident = old.get("id") or (f"{endpoint}-vision" if vision else endpoint)
+    lines = [f"id = {value(ident)}", f"label = {value(old.get('label') or endpoint)}", f"category = {value(category)}",
+             'platform = "evolink"', f"endpoint = {value(endpoint)}",
+             f"description = {value(old.get('description') or f'Anthropic {endpoint} via Evolink.AI. Messages API (synchronous)' + (', accepts pictures.' if vision else '.'))}"]
+    for name, mine in CLAUDE_SETTINGS.items():
+        lines += param_lines(name, param(name, specs[name], old.get("params", {}).get(name, mine)))
+    return endpoint, "\n".join(lines) + "\n"
 
 
 def main() -> None:
@@ -161,14 +196,30 @@ def main() -> None:
     }
     if not all(wanted.values()):
         sys.exit("no models found; nothing changed")
+    claude_olds = {c: {d["endpoint"]: d for d in (tomllib.loads(f.read_text(encoding="utf-8")) for f in CLAUDE_DIRS[c].glob("*.toml"))
+                       if d["endpoint"].startswith("claude-")} for c in CLAUDE_DIRS}
+    if folder:
+        text_sold = {r["model_name"] for r in json.loads(read("pricing.json"))["data"] if r.get("model_type") == "text" and not r.get("alias_of")}
+    else:
+        text_sold = set(claude_olds["TXT"])
+    claude_doc, claude = claude_models(read, text_sold)
+    if not claude:
+        sys.exit("no Claude models found; nothing changed")
     # Everything is rendered before anything is removed, so a failed run leaves the lists as they were.
     files = {c: dict(render(c, e, doc, olds[c].get(e, {})) for e, doc in wanted[c].items()) for c in wanted}
+    claude_files = {c: dict(render_claude(c, e, claude_doc, claude_olds[c].get(e, {})) for e in claude) for c in CLAUDE_DIRS}
     for c, texts in files.items():
         for old in dirs[c].glob("*.toml"):
             old.unlink()
         for ident, text in texts.items():
             (dirs[c] / f"{ident}.toml").write_text(text, encoding="utf-8", newline="\n")
         print(f"{len(texts)} {c} models written")
+    for c, texts in claude_files.items():
+        for old in CLAUDE_DIRS[c].glob("claude-*.toml"):
+            old.unlink()
+        for name, text in texts.items():
+            (CLAUDE_DIRS[c] / f"{name}.toml").write_text(text, encoding="utf-8", newline="\n")
+        print(f"{len(texts)} Claude {c} models written")
 
 
 if __name__ == "__main__":

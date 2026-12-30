@@ -33,8 +33,8 @@ def test_catalog_not_empty():
     catalog = _load_all()
     assert len(catalog["IMG"]) == 46
     assert len(catalog["VID"]) == 98
-    assert len(catalog["TXT"]) == 7
-    assert len(catalog["VISION"]) == 2
+    assert len(catalog["TXT"]) == 23
+    assert len(catalog["VISION"]) == 18
 
 
 def test_every_toml_has_required_keys():

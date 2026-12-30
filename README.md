@@ -101,7 +101,7 @@ request JSON automatically.
 Endpoint TOML definitions live in `endpoints/`. Each file defines a model's
 valid parameter ranges — the "bounds" that the AppWizard reads to build
 select menus. Curated flagship catalog (full 200-page manual catalog is a
-follow-up): 46 image, 98 video, 7 text, 2 vision models.
+follow-up): 46 image, 98 video, 23 text, 18 vision models.
 
 ## Repo structure
 
