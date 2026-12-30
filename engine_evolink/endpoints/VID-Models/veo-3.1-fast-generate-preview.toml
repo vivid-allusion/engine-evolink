@@ -1,0 +1,85 @@
+id = "veo-3.1-fast-generate-preview"
+label = "veo-3.1-fast-generate-preview"
+category = "VID"
+platform = "evolink"
+endpoint = "veo-3.1-fast-generate-preview"
+description = "Evolink veo-3.1-fast-generate-preview. Asynchronous task API."
+
+[params.generation_type]
+label = "Generation Type"
+type = "select"
+options = [
+  { value = "TEXT", label = "TEXT" },
+  { value = "FIRST&LAST", label = "FIRST&LAST" },
+  { value = "REFERENCE", label = "REFERENCE" },
+]
+default = "TEXT"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+default = "auto"
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = false
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 4, label = "4" },
+  { value = 6, label = "6" },
+  { value = 8, label = "8" },
+]
+default = 4
+
+[params.n]
+label = "N"
+type = "integer"
+min = 1
+max = 4
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+default = "720p"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 1
+max = 4294967295
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+
+[params.person_generation]
+label = "Person Generation"
+type = "select"
+options = [
+  { value = "allow_adult", label = "allow_adult" },
+  { value = "dont_allow", label = "dont_allow" },
+]
+default = "allow_adult"
+
+[params.resize_mode]
+label = "Resize Mode"
+type = "select"
+options = [
+  { value = "pad", label = "pad" },
+  { value = "crop", label = "crop" },
+]
+default = "pad"

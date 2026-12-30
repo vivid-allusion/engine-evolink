@@ -11,15 +11,6 @@ _REFERENCE_LISTS = {
     ".mp3": "audio_urls", ".wav": "audio_urls",
 }
 
-_START_IMAGE_MODELS = {
-    "kling-v3-image-to-video",
-    "wan3.0-prime-image-to-video",
-    "wan3.0-image-to-video",
-    "wan2.7-image-to-video",
-    "wan2.6-image-to-video",
-    "wan2.5-image-to-video",
-}
-
 
 class EvolinkPayloadBuilder:
     """Shape provider requests from engine profiles and inputs."""
@@ -60,8 +51,6 @@ class EvolinkPayloadBuilder:
         explicit = self._profile.get("reference_param")
         if explicit:
             return explicit
-        if endpoint in _START_IMAGE_MODELS:
-            return "image_start"
         return "image_urls"
 
     def _split_nested(self, params: dict, skips: set) -> dict:

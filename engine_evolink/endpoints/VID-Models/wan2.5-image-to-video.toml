@@ -1,0 +1,20 @@
+id = "wan2.5-image-to-video"
+label = "wan2.5-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.5-image-to-video"
+description = "Evolink wan2.5-image-to-video. Asynchronous task API."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+
+[params.quality]
+label = "Quality"
+type = "text"
+default = "720p"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = true

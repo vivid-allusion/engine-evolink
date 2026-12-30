@@ -1,0 +1,55 @@
+id = "kling-o3-text-to-video"
+label = "kling-o3-text-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-o3-text-to-video"
+description = "Evolink kling-o3-text-to-video. Asynchronous task API."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 15
+default = 5
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+]
+default = "16:9"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+default = "720p"
+
+[params.sound]
+label = "Sound"
+type = "select"
+options = [
+  { value = "on", label = "on" },
+  { value = "off", label = "off" },
+]
+default = "off"
+
+[params."model_params.multi_shot"]
+label = "Multi Shot"
+type = "boolean"
+default = false
+
+[params."model_params.shot_type"]
+label = "Shot Type"
+type = "select"
+options = [
+  { value = "customize", label = "customize" },
+]
+default = "customize"

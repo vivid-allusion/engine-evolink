@@ -11,32 +11,34 @@ reference_param = "image_start"
 [params.negative_prompt]
 label = "Negative Prompt"
 type = "text"
-optional = true
 default = ""
+optional = true
 
 [params.duration]
 label = "Duration (seconds)"
 type = "integer"
+min = 3
+max = 15
 default = 5
 
 [params.quality]
 label = "Quality"
 type = "select"
-default = "720p"
 options = [
-  { value = "720p",  label = "720p · Standard" },
+  { value = "720p", label = "720p · Standard" },
   { value = "1080p", label = "1080p · Full HD" },
-  { value = "4k",    label = "4K · Maximum" },
+  { value = "4k", label = "4K · Maximum" },
 ]
+default = "720p"
 
 [params.sound]
 label = "Sound Effects"
 type = "select"
-default = "off"
 options = [
+  { value = "on", label = "On" },
   { value = "off", label = "Off · Default" },
-  { value = "on",  label = "On" },
 ]
+default = "off"
 
 [params."model_params.multi_shot"]
 label = "Multi-Shot Mode"
@@ -47,9 +49,9 @@ hidden = true
 [params."model_params.shot_type"]
 label = "Shot Type"
 type = "select"
+options = [
+  { value = "customize", label = "Customize" },
+  { value = "intelligence", label = "Intelligence" },
+]
 default = "intelligence"
 hidden = true
-options = [
-  { value = "intelligence", label = "Intelligence" },
-  { value = "customize",    label = "Customize" },
-]

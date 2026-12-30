@@ -1,0 +1,30 @@
+id = "wan2.6-image-to-video"
+label = "wan2.6-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.6-image-to-video"
+description = "Evolink wan2.6-image-to-video. Asynchronous task API."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 2
+max = 15
+
+[params.quality]
+label = "Quality"
+type = "text"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false
+
+[params."model_params.shot_type"]
+label = "Shot Type"
+type = "select"
+options = [
+  { value = "single", label = "single" },
+  { value = "multi", label = "multi" },
+]
+default = "single"

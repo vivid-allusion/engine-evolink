@@ -326,7 +326,7 @@ class TestEngineImageTask:
                     reference_urls=["https://ref.com/first.jpg", "https://ref.com/last.jpg"],
                 )
             ],
-            profile={"endpoint": "kling-v3-image-to-video", "media_type": "video"},
+            profile={"endpoint": "kling-v3-image-to-video", "media_type": "video", "reference_param": "image_start"},
         )
         payload = session.post.call_args.kwargs["json"]
         assert payload["image_start"] == "https://ref.com/first.jpg"

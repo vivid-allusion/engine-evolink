@@ -1,0 +1,44 @@
+id = "grok-imagine-text-to-video-beta"
+label = "grok-imagine-text-to-video-beta"
+category = "VID"
+platform = "evolink"
+endpoint = "grok-imagine-text-to-video-beta"
+description = "Evolink grok-imagine-text-to-video-beta. Asynchronous task API."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 6
+max = 30
+default = 6
+
+[params.mode]
+label = "Mode"
+type = "select"
+options = [
+  { value = "fun", label = "fun" },
+  { value = "normal", label = "normal" },
+  { value = "spicy", label = "spicy" },
+]
+default = "normal"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+]
+default = "16:9"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
+default = "480p"

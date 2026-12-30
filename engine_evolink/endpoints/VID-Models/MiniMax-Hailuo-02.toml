@@ -1,0 +1,35 @@
+id = "MiniMax-Hailuo-02"
+label = "MiniMax-Hailuo-02"
+category = "VID"
+platform = "evolink"
+endpoint = "MiniMax-Hailuo-02"
+description = "Evolink MiniMax-Hailuo-02. Asynchronous task API."
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "512p", label = "512p" },
+  { value = "768p", label = "768p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "768p"
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 6, label = "6" },
+  { value = 10, label = "10" },
+]
+default = 6
+
+[params."model_params.prompt_optimizer"]
+label = "Prompt Optimizer"
+type = "boolean"
+default = true
+
+[params."model_params.fast_pretreatment"]
+label = "Fast Pretreatment"
+type = "boolean"
+default = false

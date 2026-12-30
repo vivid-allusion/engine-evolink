@@ -1,0 +1,40 @@
+id = "gemini-omni-1.2-flash-reference-to-video"
+label = "gemini-omni-1.2-flash-reference-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "gemini-omni-1.2-flash-reference-to-video"
+description = "Evolink gemini-omni-1.2-flash-reference-to-video. Asynchronous task API."
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "360p", label = "360p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+default = "720p"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 15
+default = 3
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "auto", label = "auto" },
+]
+default = "auto"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 4294967295

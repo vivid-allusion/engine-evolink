@@ -1,0 +1,25 @@
+id = "wan2.5-text-to-video"
+label = "wan2.5-text-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.5-text-to-video"
+description = "Evolink wan2.5-text-to-video. Asynchronous task API."
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "text"
+default = "16:9"
+
+[params.quality]
+label = "Quality"
+type = "text"
+default = "720p"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = true

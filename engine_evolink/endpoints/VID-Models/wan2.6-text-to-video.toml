@@ -1,0 +1,34 @@
+id = "wan2.6-text-to-video"
+label = "wan2.6-text-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.6-text-to-video"
+description = "Evolink wan2.6-text-to-video. Asynchronous task API."
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "text"
+
+[params.quality]
+label = "Quality"
+type = "text"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 2
+max = 15
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false
+
+[params."model_params.shot_type"]
+label = "Shot Type"
+type = "select"
+options = [
+  { value = "single", label = "single" },
+  { value = "multi", label = "multi" },
+]
+default = "single"

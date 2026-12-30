@@ -16,26 +16,26 @@ default = 5
 [params.quality]
 label = "Quality"
 type = "select"
-default = "720p"
 options = [
-  { value = "480p",  label = "480p · Fast" },
-  { value = "720p",  label = "720p · Standard" },
+  { value = "480p", label = "480p · Fast" },
+  { value = "720p", label = "720p · Standard" },
   { value = "1080p", label = "1080p · Full HD" },
 ]
+default = "720p"
 
 [params.aspect_ratio]
 label = "Aspect Ratio"
 type = "select"
-default = "adaptive"
-optional = true
 options = [
   { value = "adaptive", label = "Adaptive · Match Input" },
-  { value = "16:9",     label = "16:9 · Landscape" },
-  { value = "9:16",     label = "9:16 · Vertical" },
-  { value = "1:1",      label = "1:1 · Square" },
-  { value = "4:3",      label = "4:3 · Classic" },
-  { value = "3:4",      label = "3:4 · Portrait" },
+  { value = "16:9", label = "16:9 · Landscape" },
+  { value = "9:16", label = "9:16 · Vertical" },
+  { value = "1:1", label = "1:1 · Square" },
+  { value = "4:3", label = "4:3 · Classic" },
+  { value = "3:4", label = "3:4 · Portrait" },
 ]
+default = "adaptive"
+optional = true
 
 [params.generate_audio]
 label = "Generate Audio"
@@ -45,5 +45,7 @@ default = true
 [params.seed]
 label = "Random Seed"
 type = "integer"
-optional = true
+min = 0
+max = 2147483647
 hidden = true
+optional = true

@@ -1,0 +1,17 @@
+id = "kling-v4-flash-image-to-video"
+label = "kling-v4-flash-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-v4-flash-image-to-video"
+description = "Evolink kling-v4-flash-image-to-video. Asynchronous task API."
+
+[general]
+reference_param = "image_start"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+]
+default = "720p"

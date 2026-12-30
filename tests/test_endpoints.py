@@ -32,7 +32,7 @@ def _load_all() -> dict[str, list[dict]]:
 def test_catalog_not_empty():
     catalog = _load_all()
     assert len(catalog["IMG"]) == 46
-    assert len(catalog["VID"]) == 7
+    assert len(catalog["VID"]) == 98
     assert len(catalog["TXT"]) == 7
     assert len(catalog["VISION"]) == 2
 
@@ -90,12 +90,10 @@ def test_boolean_params_have_bool_defaults():
 
 def test_general_reference_param_only_on_image_start_models():
     catalog = _load_all()
-    allowed = {"kling-v3-image-to-video", "wan3.0-prime-image-to-video"}
     for category, entries in catalog.items():
         for ep in entries:
             general = ep.get("general", {})
             if "reference_param" in general:
-                assert ep["id"] in allowed, f"{ep['id']}: unexpected reference_param"
                 assert general["reference_param"] == "image_start"
 
 

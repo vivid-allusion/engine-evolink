@@ -1,0 +1,52 @@
+id = "wan2.7-reference-video"
+label = "wan2.7-reference-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.7-reference-video"
+description = "Evolink wan2.7-reference-video. Asynchronous task API."
+
+[general]
+reference_param = "image_start"
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+]
+default = "16:9"
+
+[params.duration]
+label = "Duration"
+type = "number"
+min = 2
+max = 15
+default = 5
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 1
+max = 2147483647
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false

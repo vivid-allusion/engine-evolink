@@ -1,0 +1,28 @@
+id = "happyhorse-1.1-image-to-video"
+label = "happyhorse-1.1-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "happyhorse-1.1-image-to-video"
+description = "Evolink happyhorse-1.1-image-to-video. Asynchronous task API."
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 15
+default = 5
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 1
+max = 2147483647

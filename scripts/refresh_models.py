@@ -1,6 +1,6 @@
-"""Rewrite IMG-Models from Evolink's image API reference.
+"""Rewrite IMG-Models and VID-Models from Evolink's image and video API reference.
 
-    python scripts/refresh_models.py                # fetches evolink.ai (no key)
+    python scripts/refresh_models.py                # fetches evolink.ai's public docs (no key); models already listed count as sold
     python scripts/refresh_models.py --docs DIR     # reads DIR/docs/llms.txt, DIR/pricing.json and the files it lists
 """
 
@@ -18,10 +18,10 @@ from pathlib import Path
 import certifi
 
 ROOT = Path(__file__).resolve().parent.parent
-IMG = ROOT / "engine_evolink" / "endpoints" / "IMG-Models"
-SITE, PRICING = "https://evolink.ai", "https://api.evolink.ai/web/api/models/pricing"
+ENDPOINTS = ROOT / "engine_evolink" / "endpoints"
+SITE = "https://evolink.ai"
 PLAIN = {"string", "integer", "number", "boolean"}
-NOT_SETTINGS = {"model", "prompt", "callback_url", "model_params", "task_id"}
+NOT_SETTINGS = {"model", "prompt", "callback_url", "model_params", "task_id", "image_start", "image_end"}
 KEPT = ("hidden", "optional", "description", "note")
 
 
@@ -29,7 +29,7 @@ def reader(folder: Path | None):
     def read(rel: str) -> str:
         if folder:
             return (folder / rel).read_text(encoding="utf-8")
-        url = PRICING if rel == "pricing.json" else f"{SITE}/{rel}"
+        url = f"{SITE}/{rel}"
         context = ssl.create_default_context(cafile=certifi.where())
         with urllib.request.urlopen(url, timeout=60, context=context) as stream:
             return stream.read().decode("utf-8")
@@ -37,15 +37,18 @@ def reader(folder: Path | None):
 
 
 def resolve(doc: dict, schema: dict) -> dict:
-    while "$ref" in schema or len(schema.get("allOf", ())) == 1:
+    while "$ref" in schema or ("properties" not in schema and len(schema.get("allOf", ())) == 1):
         schema = doc["components"]["schemas"][schema["$ref"].split("/")[-1]] if "$ref" in schema else schema["allOf"][0]
     return schema
 
 
+def body(doc: dict) -> dict:
+    return resolve(doc, list(doc["paths"].values())[0]["post"]["requestBody"]["content"]["application/json"]["schema"])
+
+
 def request(doc: dict) -> tuple[dict, dict]:
     """Properties of the request and of its model_params."""
-    body = list(doc["paths"].values())[0]["post"]["requestBody"]["content"]["application/json"]["schema"]
-    top = resolve(doc, body)
+    top = body(doc)
     props = {k: resolve(doc, v) for k, v in top.get("properties", {}).items()}
     nested = props.get("model_params", {})
     return props, {k: resolve(doc, v) for k, v in nested.get("properties", {}).items()}
@@ -61,19 +64,21 @@ def settings(props: dict, nested: dict) -> dict:
     return found
 
 
-def image_models(read) -> dict[str, dict]:
-    """{model: reference file} of every image model Evolink sells, less the Midjourney steps that need an earlier job."""
-    sold = {r["model_name"] for r in json.loads(read("pricing.json"))["data"] if not r.get("alias_of")}
+def models(read, series: str, sold: set[str], needs_more) -> dict[str, dict]:
+    """{model: reference file} of every model of a series Evolink sells (or names as its file's default)."""
     found = {}
-    for link in re.findall(r"\((/docs/en/api-manual/image-series/[^)]*\.json)\)", read("docs/llms.txt")):
-        doc = json.loads(read(link.lstrip("/")))
-        body = resolve(doc, list(doc["paths"].values())[0]["post"]["requestBody"]["content"]["application/json"]["schema"])
-        model = resolve(doc, body["properties"]["model"])
-        if {"task_id", "canvas"} & set(resolve(doc, body["properties"].get("model_params", {})).get("required", ())):
+    for link in re.findall(rf"\((/docs/en/api-manual/{series}-series/[^)]*\.json)\)", read("docs/llms.txt")):
+        if link.endswith("-overview.json") or (series == "video" and re.search(r"video-edit|video-extend|upscale|remix", link)):
             continue
+        doc = json.loads(read(link.lstrip("/")))
+        top = body(doc)
+        nested = resolve(doc, top["properties"].get("model_params", {}))
+        if needs_more(top.get("required", ()), nested.get("required", ())):
+            continue
+        model = resolve(doc, top["properties"]["model"])
         for name in model.get("enum") or [model.get("default")]:
             if name == model.get("default") or name in sold:
-                found[name] = doc
+                found.setdefault(name, doc)
     return dict(sorted(found.items()))
 
 
@@ -114,13 +119,15 @@ def param(name: str, spec: dict, old: dict) -> dict:
     return new
 
 
-def render(endpoint: str, doc: dict, old: dict) -> tuple[str, str]:
+def render(category: str, endpoint: str, doc: dict, old: dict) -> tuple[str, str]:
     props, nested = request(doc)
     ident = old.get("id") or endpoint
     general = dict(old.get("general", {}))
     if "prompt" not in props:
         general["prompt"] = "none"
-    lines = [f"id = {value(ident)}", f"label = {value(old.get('label') or endpoint)}", 'category = "IMG"',
+    if "image_start" in props:
+        general["reference_param"] = "image_start"
+    lines = [f"id = {value(ident)}", f"label = {value(old.get('label') or endpoint)}", f"category = {value(category)}",
              'platform = "evolink"', f"endpoint = {value(endpoint)}",
              f"description = {value(old.get('description') or f'Evolink {endpoint}. Asynchronous task API.')}"]
     if general:
@@ -139,17 +146,29 @@ def render(endpoint: str, doc: dict, old: dict) -> tuple[str, str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--docs", type=Path, metavar="DIR", help="folder holding docs/llms.txt, pricing.json and the reference files")
-    models = image_models(reader(parser.parse_args().docs))
-    if not models:
-        sys.exit("no image models found; nothing changed")
-    olds = {d["endpoint"]: d for d in (tomllib.loads(f.read_text(encoding="utf-8")) for f in IMG.glob("*.toml"))}
-    # Everything is rendered before anything is removed, so a failed run leaves the list as it was.
-    files = dict(render(endpoint, doc, olds.get(endpoint, {})) for endpoint, doc in models.items())
-    for old in IMG.glob("*.toml"):
-        old.unlink()
-    for ident, text in files.items():
-        (IMG / f"{ident}.toml").write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(files)} IMG models written")
+    folder = parser.parse_args().docs
+    read = reader(folder)
+    dirs = {c: ENDPOINTS / f"{c}-Models" for c in ("IMG", "VID")}
+    olds = {c: {d["endpoint"]: d for d in (tomllib.loads(f.read_text(encoding="utf-8")) for f in dirs[c].glob("*.toml"))} for c in dirs}
+    # The price list sits behind a host that needs a key, so without --docs the models already listed count as sold.
+    if folder:
+        sold = {r["model_name"] for r in json.loads(read("pricing.json"))["data"] if not r.get("alias_of")}
+    else:
+        sold = {e for c in olds for e in olds[c]}
+    wanted = {
+        "IMG": models(read, "image", sold, lambda req, nested: {"task_id", "canvas"} & set(nested)),
+        "VID": models(read, "video", sold, lambda req, nested: nested or set(req) - {"model", "prompt", "image_urls", "image_start", "image_end"}),
+    }
+    if not all(wanted.values()):
+        sys.exit("no models found; nothing changed")
+    # Everything is rendered before anything is removed, so a failed run leaves the lists as they were.
+    files = {c: dict(render(c, e, doc, olds[c].get(e, {})) for e, doc in wanted[c].items()) for c in wanted}
+    for c, texts in files.items():
+        for old in dirs[c].glob("*.toml"):
+            old.unlink()
+        for ident, text in texts.items():
+            (dirs[c] / f"{ident}.toml").write_text(text, encoding="utf-8", newline="\n")
+        print(f"{len(texts)} {c} models written")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,29 @@
+id = "kling-v4.5-preview-text-to-video"
+label = "kling-v4.5-preview-text-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-v4.5-preview-text-to-video"
+description = "Evolink kling-v4.5-preview-text-to-video. Asynchronous task API."
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "21:9", label = "21:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "adaptive", label = "adaptive" },
+]
+default = "adaptive"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "1080p"

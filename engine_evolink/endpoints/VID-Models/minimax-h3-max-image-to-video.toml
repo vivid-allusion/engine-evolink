@@ -1,0 +1,25 @@
+id = "minimax-h3-max-image-to-video"
+label = "minimax-h3-max-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "minimax-h3-max-image-to-video"
+description = "Evolink minimax-h3-max-image-to-video. Asynchronous task API."
+
+[general]
+reference_param = "image_start"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 5
+max = 15
+default = 5
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "768p", label = "768p" },
+]
+default = "768p"

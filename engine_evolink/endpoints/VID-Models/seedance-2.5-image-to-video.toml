@@ -13,21 +13,27 @@ default = 5
 [params.quality]
 label = "Quality"
 type = "select"
-default = "720p"
 options = [
-  { value = "480p",  label = "480p · Fast" },
-  { value = "720p",  label = "720p · Standard" },
+  { value = "480p", label = "480p · Fast" },
+  { value = "720p", label = "720p · Standard" },
   { value = "1080p", label = "1080p · Full HD" },
+  { value = "4k", label = "4k" },
 ]
+default = "720p"
+
+[params.draft]
+label = "Draft"
+type = "boolean"
+default = false
 
 [params.aspect_ratio]
 label = "Aspect Ratio"
 type = "select"
-default = "adaptive"
-optional = true
 options = [
   { value = "adaptive", label = "Adaptive" },
 ]
+default = "adaptive"
+optional = true
 
 [params.generate_audio]
 label = "Generate Audio"
@@ -43,8 +49,8 @@ hidden = true
 [params.output_format]
 label = "Output Format"
 type = "select"
-default = "mp4"
 options = [
   { value = "mp4", label = "MP4 · Default" },
   { value = "mov", label = "MOV" },
 ]
+default = "mp4"

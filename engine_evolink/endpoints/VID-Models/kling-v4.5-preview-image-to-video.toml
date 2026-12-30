@@ -1,0 +1,18 @@
+id = "kling-v4.5-preview-image-to-video"
+label = "kling-v4.5-preview-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-v4.5-preview-image-to-video"
+description = "Evolink kling-v4.5-preview-image-to-video. Asynchronous task API."
+
+[general]
+reference_param = "image_start"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "1080p"

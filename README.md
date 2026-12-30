@@ -101,7 +101,7 @@ request JSON automatically.
 Endpoint TOML definitions live in `endpoints/`. Each file defines a model's
 valid parameter ranges — the "bounds" that the AppWizard reads to build
 select menus. Curated flagship catalog (full 200-page manual catalog is a
-follow-up): 46 image, 7 video, 7 text, 2 vision models.
+follow-up): 46 image, 98 video, 7 text, 2 vision models.
 
 ## Repo structure
 
@@ -113,7 +113,7 @@ engine-evolink/
 ├── metadata.py          ← zero-dependency constants (the Transceiver imports this)
 ├── endpoints/
 │   ├── IMG-Models/      ← image model TOML definitions (46 models)
-│   ├── VID-Models/      ← video model TOML definitions (7 models)
+│   ├── VID-Models/      ← video model TOML definitions (98 models)
 │   ├── TXT-Models/      ← text model TOML definitions (7 models)
 │   └── Vision-Models/   ← vision model TOML definitions (2 models)
 ├── requirements.txt     ← requests>=2.28

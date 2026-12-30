@@ -1,0 +1,35 @@
+id = "wan2.6-image-to-video-flash"
+label = "wan2.6-image-to-video-flash"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.6-image-to-video-flash"
+description = "Evolink wan2.6-image-to-video-flash. Asynchronous task API."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 2
+max = 15
+
+[params.quality]
+label = "Quality"
+type = "text"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = true
+
+[params."model_params.shot_type"]
+label = "Shot Type"
+type = "select"
+options = [
+  { value = "single", label = "single" },
+  { value = "multi", label = "multi" },
+]
+default = "single"

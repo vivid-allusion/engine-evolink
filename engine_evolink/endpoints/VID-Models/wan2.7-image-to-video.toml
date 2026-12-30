@@ -1,0 +1,50 @@
+id = "wan2.7-image-to-video"
+label = "wan2.7-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.7-image-to-video"
+description = "Evolink wan2.7-image-to-video. Asynchronous task API."
+
+[general]
+reference_param = "image_start"
+
+[params.generation_mode]
+label = "Generation Mode"
+type = "select"
+options = [
+  { value = "first_frame", label = "first_frame" },
+  { value = "first_last_frame", label = "first_last_frame" },
+  { value = "video_continuation", label = "video_continuation" },
+]
+default = "first_frame"
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"
+
+[params.duration]
+label = "Duration"
+type = "number"
+min = 2
+max = 15
+default = 5
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 1
+max = 2147483647
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false

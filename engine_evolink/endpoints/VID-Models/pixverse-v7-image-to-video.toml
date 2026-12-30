@@ -1,0 +1,29 @@
+id = "pixverse-v7-image-to-video"
+label = "pixverse-v7-image-to-video"
+category = "VID"
+platform = "evolink"
+endpoint = "pixverse-v7-image-to-video"
+description = "Evolink pixverse-v7-image-to-video. Asynchronous task API."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 60
+default = 5
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "2k", label = "2k" },
+]
+default = "720p"
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = false
