@@ -1,0 +1,32 @@
+id = "wan2.6-reference-video"
+label = "wan2.6-reference-video"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.6-reference-video"
+description = "Evolink wan2.6-reference-video. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "text"
+
+[params.quality]
+label = "Quality"
+type = "text"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 2
+max = 10
+
+[params."model_params.shot_type"]
+label = "Shot Type"
+type = "select"
+options = [
+  { value = "single", label = "single" },
+  { value = "multi", label = "multi" },
+]
+default = "single"

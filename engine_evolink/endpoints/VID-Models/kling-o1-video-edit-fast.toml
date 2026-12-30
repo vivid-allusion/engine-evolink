@@ -1,0 +1,15 @@
+id = "kling-o1-video-edit-fast"
+label = "kling-o1-video-edit-fast"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-o1-video-edit-fast"
+description = "Evolink kling-o1-video-edit-fast. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+image = "image_urls"
+
+[params.keep_original_sound]
+label = "Keep Original Sound"
+type = "boolean"
+default = false

@@ -1,0 +1,48 @@
+id = "tencent-video-upscale"
+label = "tencent-video-upscale"
+category = "VID"
+platform = "evolink"
+endpoint = "tencent-video-upscale"
+description = "Evolink tencent-video-upscale. Asynchronous task API."
+
+[general]
+prompt = "none"
+
+[reference]
+video = "video_urls"
+
+[params.mode]
+label = "Mode"
+type = "select"
+options = [
+  { value = "realistic", label = "realistic" },
+  { value = "realistic_distant", label = "realistic_distant" },
+  { value = "animation", label = "animation" },
+  { value = "animation_distant", label = "animation_distant" },
+  { value = "face_fidelity", label = "face_fidelity" },
+  { value = "detail_boost", label = "detail_boost" },
+  { value = "soft", label = "soft" },
+]
+default = "realistic"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "2k", label = "2k" },
+  { value = "4k", label = "4k" },
+]
+default = "1080p"
+
+[params."model_params.max_fps"]
+label = "Max Fps"
+type = "select"
+options = [
+  { value = "source", label = "source" },
+  { value = "30", label = "30" },
+  { value = "60", label = "60" },
+  { value = "120", label = "120" },
+]
+default = "source"

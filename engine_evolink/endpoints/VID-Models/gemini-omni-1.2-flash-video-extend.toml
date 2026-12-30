@@ -1,0 +1,43 @@
+id = "gemini-omni-1.2-flash-video-extend"
+label = "gemini-omni-1.2-flash-video-extend"
+category = "VID"
+platform = "evolink"
+endpoint = "gemini-omni-1.2-flash-video-extend"
+description = "Evolink gemini-omni-1.2-flash-video-extend. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+image = "image_urls"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 10
+default = 3
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "360p", label = "360p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+  { value = "auto", label = "auto" },
+]
+default = "auto"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+]
+default = "auto"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 4294967295

@@ -1,0 +1,34 @@
+id = "muse-video-2-video-extend"
+label = "muse-video-2-video-extend"
+category = "VID"
+platform = "evolink"
+endpoint = "muse-video-2-video-extend"
+description = "Evolink muse-video-2-video-extend. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+audio = "audio_urls"
+image = "image_urls"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 4
+max = 30
+default = 5
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+]
+default = "720p"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "adaptive", label = "adaptive" },
+]
+default = "adaptive"

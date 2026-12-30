@@ -1,0 +1,46 @@
+id = "happywan-1.0-prime-video-extend"
+label = "happywan-1.0-prime-video-extend"
+category = "VID"
+platform = "evolink"
+endpoint = "happywan-1.0-prime-video-extend"
+description = "Evolink happywan-1.0-prime-video-extend. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "adaptive", label = "adaptive" },
+]
+default = "adaptive"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = true
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+options = [
+  { value = "mp4", label = "mp4" },
+  { value = "mov", label = "mov" },
+]
+default = "mp4"

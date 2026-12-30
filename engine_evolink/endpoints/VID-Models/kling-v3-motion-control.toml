@@ -1,0 +1,33 @@
+id = "kling-v3-motion-control"
+label = "kling-v3-motion-control"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-v3-motion-control"
+description = "Evolink kling-v3-motion-control. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+image = "image_urls"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"
+
+[params."model_params.character_orientation"]
+label = "Character Orientation"
+type = "select"
+options = [
+  { value = "image", label = "image" },
+  { value = "video", label = "video" },
+]
+default = "image"
+
+[params."model_params.keep_sound"]
+label = "Keep Sound"
+type = "boolean"
+default = true

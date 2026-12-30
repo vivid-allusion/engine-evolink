@@ -23,6 +23,9 @@ ENDPOINTS = ROOT / "engine_evolink" / "endpoints"
 SITE = "https://evolink.ai"
 PLAIN = {"string", "integer", "number", "boolean"}
 NOT_SETTINGS = {"model", "prompt", "callback_url", "model_params", "task_id", "image_start", "image_end"}
+CLIP_FIELDS = ("video_urls", "video_url")
+SOUND_FIELDS = ("audio_urls", "audio_url")
+PICTURE_FIELDS = ("image_urls", "image_start", "ref_image_url")
 KEPT = ("hidden", "optional", "description", "note")
 CLAUDE_DOC = "docs/en/api-manual/language-series/claude/claude-messages-api.json"
 CLAUDE_DIRS = {"TXT": ENDPOINTS / "TXT-Models", "VISION": ENDPOINTS / "Vision-Models"}
@@ -75,22 +78,42 @@ def settings(props: dict, nested: dict) -> dict:
     return found
 
 
-def models(read, series: str, sold: set[str], needs_more) -> dict[str, dict]:
-    """{model: reference file} of every model of a series Evolink sells (or names as its file's default)."""
+def models(read, series: str, sold: set[str], wanted) -> dict[str, dict]:
+    """{model: reference file} of every model of a series Evolink sells (or names as its file's default) that wanted(link, doc) accepts."""
     found = {}
     for link in re.findall(rf"\((/docs/en/api-manual/{series}-series/[^)]*\.json)\)", read("docs/llms.txt")):
-        if link.endswith("-overview.json") or (series == "video" and re.search(r"video-edit|video-extend|upscale|remix", link)):
+        if link.endswith("-overview.json"):
             continue
         doc = json.loads(read(link.lstrip("/")))
-        top = body(doc)
-        nested = resolve(doc, top["properties"].get("model_params", {}))
-        if needs_more(top.get("required", ()), nested.get("required", ())):
+        if not wanted(link, doc):
             continue
-        model = resolve(doc, top["properties"]["model"])
+        model = resolve(doc, body(doc)["properties"]["model"])
         for name in model.get("enum") or [model.get("default")]:
             if name == model.get("default") or name in sold:
                 found.setdefault(name, doc)
     return dict(sorted(found.items()))
+
+
+def required(doc: dict) -> tuple[set, list]:
+    """What the request requires, and what its model_params require."""
+    top = body(doc)
+    return set(top.get("required", ())), resolve(doc, top["properties"].get("model_params", {})).get("required", [])
+
+
+def edits(link: str) -> bool:
+    return bool(re.search(r"video-edit|video-extend|upscale|remix", link))
+
+
+def words_and_pictures(link: str, doc: dict) -> bool:
+    req, nested = required(doc)
+    return not edits(link) and not nested and not req - {"model", "prompt", "image_urls", "image_start", "image_end"}
+
+
+def from_clip_or_sound(link: str, doc: dict) -> bool:
+    """Edit, extend, upscale and similar files, or files that need a clip or a sound; never one that needs an earlier job."""
+    req = required(doc)[0]
+    links = {*CLIP_FIELDS, *SOUND_FIELDS}
+    return not req & {"source_task_id", "task_id"} and (edits(link) or bool(req & links)) and bool(request(doc)[0].keys() & links)
 
 
 def value(v) -> str:
@@ -130,19 +153,26 @@ def param(name: str, spec: dict, old: dict) -> dict:
     return new
 
 
-def render(category: str, endpoint: str, doc: dict, old: dict) -> tuple[str, str]:
+def render(category: str, endpoint: str, doc: dict, old: dict, clip: bool = False) -> tuple[str, str]:
     props, nested = request(doc)
     ident = old.get("id") or endpoint
     general = dict(old.get("general", {}))
     if "prompt" not in props:
         general["prompt"] = "none"
-    if "image_start" in props:
+    # Where each kind of the shot's links goes, for models that take a clip or a sound.
+    route = {}
+    if clip:
+        for kind, fields in (("video", CLIP_FIELDS), ("audio", SOUND_FIELDS), ("image", PICTURE_FIELDS)):
+            route[kind] = next((f for f in fields if f in props), None)
+    if "image_start" in props and not route:
         general["reference_param"] = "image_start"
     lines = [f"id = {value(ident)}", f"label = {value(old.get('label') or endpoint)}", f"category = {value(category)}",
              'platform = "evolink"', f"endpoint = {value(endpoint)}",
              f"description = {value(old.get('description') or f'Evolink {endpoint}. Asynchronous task API.')}"]
     if general:
         lines += ["", "[general]", *(f"{k} = {value(v)}" for k, v in general.items())]
+    if route:
+        lines += ["", "[reference]", *(f"{k} = {value(v)}" for k, v in route.items() if v)]
     for name, spec in settings(props, nested).items():
         lines += param_lines(name, param(name, spec, old.get("params", {}).get(name, {})))
     return ident, "\n".join(lines) + "\n"
@@ -190,9 +220,12 @@ def main() -> None:
         sold = {r["model_name"] for r in json.loads(read("pricing.json"))["data"] if not r.get("alias_of")}
     else:
         sold = {e for c in olds for e in olds[c]}
+    plain = models(read, "video", sold, words_and_pictures)
+    from_clip = models(read, "video", sold, from_clip_or_sound)
+    clips = from_clip.keys() - plain.keys()
     wanted = {
-        "IMG": models(read, "image", sold, lambda req, nested: {"task_id", "canvas"} & set(nested)),
-        "VID": models(read, "video", sold, lambda req, nested: nested or set(req) - {"model", "prompt", "image_urls", "image_start", "image_end"}),
+        "IMG": models(read, "image", sold, lambda link, doc: not {"task_id", "canvas"} & set(required(doc)[1])),
+        "VID": {**from_clip, **plain},
     }
     if not all(wanted.values()):
         sys.exit("no models found; nothing changed")
@@ -206,7 +239,7 @@ def main() -> None:
     if not claude:
         sys.exit("no Claude models found; nothing changed")
     # Everything is rendered before anything is removed, so a failed run leaves the lists as they were.
-    files = {c: dict(render(c, e, doc, olds[c].get(e, {})) for e, doc in wanted[c].items()) for c in wanted}
+    files = {c: dict(render(c, e, doc, olds[c].get(e, {}), e in clips) for e, doc in wanted[c].items()) for c in wanted}
     claude_files = {c: dict(render_claude(c, e, claude_doc, claude_olds[c].get(e, {})) for e in claude) for c in CLAUDE_DIRS}
     for c, texts in files.items():
         for old in dirs[c].glob("*.toml"):

@@ -1,0 +1,26 @@
+id = "videoretalk"
+label = "videoretalk"
+category = "VID"
+platform = "evolink"
+endpoint = "videoretalk"
+description = "Evolink videoretalk. Asynchronous task API."
+
+[general]
+prompt = "none"
+
+[reference]
+video = "video_url"
+audio = "audio_url"
+image = "ref_image_url"
+
+[params.video_extension]
+label = "Video Extension"
+type = "boolean"
+default = false
+
+[params.query_face_threshold]
+label = "Query Face Threshold"
+type = "integer"
+min = 120
+max = 200
+default = 170

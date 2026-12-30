@@ -1,0 +1,24 @@
+id = "kling-o3-video-edit"
+label = "kling-o3-video-edit"
+category = "VID"
+platform = "evolink"
+endpoint = "kling-o3-video-edit"
+description = "Evolink kling-o3-video-edit. Asynchronous task API."
+
+[reference]
+video = "video_url"
+image = "image_urls"
+
+[params.keep_original_sound]
+label = "Keep Original Sound"
+type = "boolean"
+default = true
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"

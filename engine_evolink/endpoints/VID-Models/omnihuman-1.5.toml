@@ -1,0 +1,29 @@
+id = "omnihuman-1.5"
+label = "omnihuman-1.5"
+category = "VID"
+platform = "evolink"
+endpoint = "omnihuman-1.5"
+description = "Evolink omnihuman-1.5. Asynchronous task API."
+
+[reference]
+audio = "audio_url"
+image = "image_urls"
+
+[params.pe_fast_mode]
+label = "Pe Fast Mode"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+
+[params.subject_check]
+label = "Subject Check"
+type = "boolean"
+default = false
+
+[params.auto_mask]
+label = "Auto Mask"
+type = "boolean"
+default = false

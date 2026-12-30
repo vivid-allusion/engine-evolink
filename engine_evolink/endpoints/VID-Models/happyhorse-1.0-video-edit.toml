@@ -1,0 +1,30 @@
+id = "happyhorse-1.0-video-edit"
+label = "happyhorse-1.0-video-edit"
+category = "VID"
+platform = "evolink"
+endpoint = "happyhorse-1.0-video-edit"
+description = "Evolink happyhorse-1.0-video-edit. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+image = "image_urls"
+
+[params.keep_original_sound]
+label = "Keep Original Sound"
+type = "boolean"
+default = false
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+default = "720p"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 1
+max = 2147483647

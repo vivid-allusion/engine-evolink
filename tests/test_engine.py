@@ -600,3 +600,29 @@ class TestAtomicSave:
     def test_good_save_leaves_only_final_file(self, tmp_path):
         saved = self._save(tmp_path)
         assert list(tmp_path.iterdir()) == saved
+
+
+class TestClipAndSoundModels:
+    URLS = ["https://x/a.png", "https://x/m.MP4?sig=1", "https://x/s.wav"]
+
+    def _payload(self, endpoint, urls=None):
+        engine = Engine({"endpoint": endpoint, "media_type": "video"}, "/tmp", api_key="k")
+        item = InputFile(path=Path("b.md"), prompt="p", reference_urls=urls or self.URLS)
+        return engine._build_task_payload({}, "p", item, endpoint)
+
+    def test_lists_where_evolink_takes_a_list(self):
+        p = self._payload("seedance-2.6-video-edit")
+        assert (p["image_urls"], p["video_urls"], p["audio_urls"]) == (["https://x/a.png"], ["https://x/m.MP4?sig=1"], ["https://x/s.wav"])
+
+    def test_one_link_where_evolink_takes_one(self):
+        p = self._payload("videoretalk")
+        assert (p["ref_image_url"], p["video_url"], p["audio_url"]) == ("https://x/a.png", "https://x/m.MP4?sig=1", "https://x/s.wav")
+        assert "mask_url" not in p
+
+    def test_a_kind_the_model_has_no_field_for_is_left_out(self):
+        p = self._payload("tencent-video-upscale")
+        assert p["video_urls"] == ["https://x/m.MP4?sig=1"] and "image_urls" not in p and "audio_urls" not in p
+
+    def test_talking_picture_takes_one_sound_and_a_picture_list(self):
+        p = self._payload("omnihuman-1.5")
+        assert p["audio_url"] == "https://x/s.wav" and p["image_urls"] == ["https://x/a.png"] and "video_urls" not in p

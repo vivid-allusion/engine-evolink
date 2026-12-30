@@ -1,0 +1,10 @@
+id = "omnihuman-2.0"
+label = "omnihuman-2.0"
+category = "VID"
+platform = "evolink"
+endpoint = "omnihuman-2.0"
+description = "Evolink omnihuman-2.0. Asynchronous task API."
+
+[reference]
+audio = "audio_url"
+image = "image_urls"

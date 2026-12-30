@@ -1,0 +1,37 @@
+id = "wan2.6-reference-video-flash"
+label = "wan2.6-reference-video-flash"
+category = "VID"
+platform = "evolink"
+endpoint = "wan2.6-reference-video-flash"
+description = "Evolink wan2.6-reference-video-flash. Asynchronous task API."
+
+[reference]
+video = "video_urls"
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "text"
+
+[params.quality]
+label = "Quality"
+type = "text"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 2
+max = 10
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = true
+
+[params."model_params.shot_type"]
+label = "Shot Type"
+type = "select"
+options = [
+  { value = "single", label = "single" },
+  { value = "multi", label = "multi" },
+]
+default = "single"

@@ -1,7 +1,10 @@
 """Evolink payload and message shaping.
 """
 
+import functools
 import posixpath
+import tomllib
+from pathlib import Path
 from urllib.parse import urlparse
 
 from .datatypes import InputFile
@@ -10,6 +13,16 @@ _REFERENCE_LISTS = {
     ".mp4": "video_urls", ".mov": "video_urls",
     ".mp3": "audio_urls", ".wav": "audio_urls",
 }
+
+
+@functools.cache
+def _reference_fields(endpoint: str) -> dict:
+    """The request fields the model's catalog file names for its clip, sound and picture links."""
+    for path in (Path(__file__).parent / "endpoints" / "VID-Models").glob("*.toml"):
+        entry = tomllib.loads(path.read_text(encoding="utf-8"))
+        if entry.get("endpoint") == endpoint:
+            return entry.get("reference", {})
+    return {}
 
 
 class EvolinkPayloadBuilder:
@@ -41,7 +54,16 @@ class EvolinkPayloadBuilder:
         if self._profile.get("prompt") != "none":
             payload["prompt"] = prompt
         ref_key = self._reference_param(endpoint)
-        if item.reference_urls and ref_key == "image_start":
+        fields = _reference_fields(endpoint)
+        if item.reference_urls and fields:
+            for url in item.reference_urls:
+                ext = posixpath.splitext(urlparse(url).path.lower())[1]
+                field = fields.get(_REFERENCE_LISTS.get(ext, "image_urls").removesuffix("_urls"))
+                if field and field.endswith("_urls"):
+                    payload.setdefault(field, []).append(url)
+                elif field:
+                    payload.setdefault(field, url)
+        elif item.reference_urls and ref_key == "image_start":
             payload["image_start"] = item.reference_urls[0]
             if len(item.reference_urls) > 1:
                 payload["image_end"] = item.reference_urls[1]
