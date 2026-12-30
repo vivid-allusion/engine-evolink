@@ -1,0 +1,19 @@
+id = "gpt-image-2-beta"
+label = "gpt-image-2-beta"
+category = "IMG"
+platform = "evolink"
+endpoint = "gpt-image-2-beta"
+description = "Evolink gpt-image-2-beta. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "text"
+default = "auto"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+]
+default = "1K"

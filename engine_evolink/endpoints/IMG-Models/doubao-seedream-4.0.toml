@@ -1,0 +1,34 @@
+id = "doubao-seedream-4.0"
+label = "doubao-seedream-4.0"
+category = "IMG"
+platform = "evolink"
+endpoint = "doubao-seedream-4.0"
+description = "Evolink doubao-seedream-4.0. Asynchronous task API."
+
+[params.n]
+label = "N"
+type = "integer"
+
+[params.size]
+label = "Size"
+type = "text"
+default = "auto"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+default = "2K"
+
+[params.prompt_priority]
+label = "Prompt Priority"
+type = "select"
+options = [
+  { value = "standard", label = "standard" },
+  { value = "fast", label = "fast" },
+]
+default = "standard"

@@ -1,0 +1,6 @@
+id = "qwen-image-edit"
+label = "qwen-image-edit"
+category = "IMG"
+platform = "evolink"
+endpoint = "qwen-image-edit"
+description = "Evolink qwen-image-edit. Asynchronous task API."

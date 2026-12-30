@@ -1,0 +1,59 @@
+id = "gemini-nano-banana-2.1"
+label = "gemini-nano-banana-2.1"
+category = "IMG"
+platform = "evolink"
+endpoint = "gemini-nano-banana-2.1"
+description = "Evolink gemini-nano-banana-2.1. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1:1", label = "1:1" },
+  { value = "1:4", label = "1:4" },
+  { value = "4:1", label = "4:1" },
+  { value = "1:8", label = "1:8" },
+  { value = "8:1", label = "8:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "21:9", label = "21:9" },
+]
+default = "auto"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+default = "2K"
+
+[params."model_params.web_search"]
+label = "Web Search"
+type = "boolean"
+default = false
+
+[params."model_params.image_search"]
+label = "Image Search"
+type = "boolean"
+default = false
+
+[params."model_params.thinking_level"]
+label = "Thinking Level"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "min", label = "min" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+default = "auto"

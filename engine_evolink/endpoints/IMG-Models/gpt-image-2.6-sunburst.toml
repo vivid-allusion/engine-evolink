@@ -1,0 +1,110 @@
+id = "gpt-image-2.6-sunburst"
+label = "gpt-image-2.6-sunburst"
+category = "IMG"
+platform = "evolink"
+endpoint = "gpt-image-2.6-sunburst"
+description = "Evolink gpt-image-2.6-sunburst. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "text"
+default = "auto"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+default = "1K"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "max", label = "max" },
+]
+default = "medium"
+
+[params.complexity]
+label = "Complexity"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+default = "high"
+
+[params.background]
+label = "Background"
+type = "select"
+options = [
+  { value = "opaque", label = "opaque" },
+  { value = "transparent", label = "transparent" },
+]
+default = "opaque"
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+  { value = "webp", label = "webp" },
+  { value = "gif", label = "gif" },
+  { value = "svg", label = "svg" },
+]
+default = "png"
+
+[params.n]
+label = "N"
+type = "integer"
+min = 1
+max = 10
+default = 1
+
+[params."model_params.frame_count"]
+label = "Frame Count"
+type = "integer"
+min = 2
+max = 16
+default = 9
+
+[params."model_params.frame_duration_ms"]
+label = "Frame Duration Ms"
+type = "integer"
+min = 20
+max = 2000
+default = 200
+
+[params."model_params.svg_model"]
+label = "Svg Model"
+type = "select"
+options = [
+  { value = "gpt-6.1-terra", label = "gpt-6.1-terra" },
+  { value = "gpt-6.1-sol", label = "gpt-6.1-sol" },
+  { value = "gpt-6-astra", label = "gpt-6-astra" },
+  { value = "gpt-6-sol", label = "gpt-6-sol" },
+  { value = "gpt-6-luna", label = "gpt-6-luna" },
+]
+default = "gpt-6.1-terra"
+
+[params."model_params.svg_reasoning_effort"]
+label = "Svg Reasoning Effort"
+type = "select"
+options = [
+  { value = "none", label = "none" },
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "max", label = "max" },
+]
+default = "none"

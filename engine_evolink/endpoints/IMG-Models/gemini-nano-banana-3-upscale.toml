@@ -1,0 +1,19 @@
+id = "gemini-nano-banana-3-upscale"
+label = "gemini-nano-banana-3-upscale"
+category = "IMG"
+platform = "evolink"
+endpoint = "gemini-nano-banana-3-upscale"
+description = "Evolink gemini-nano-banana-3-upscale. Asynchronous task API."
+
+[general]
+prompt = "none"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+  { value = "8K", label = "8K" },
+]
+default = "2K"

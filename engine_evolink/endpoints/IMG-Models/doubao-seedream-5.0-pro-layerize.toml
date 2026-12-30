@@ -1,0 +1,35 @@
+id = "doubao-seedream-5.0-pro-layerize"
+label = "doubao-seedream-5.0-pro-layerize"
+category = "IMG"
+platform = "evolink"
+endpoint = "doubao-seedream-5.0-pro-layerize"
+description = "Evolink doubao-seedream-5.0-pro-layerize. Asynchronous task API."
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1K", label = "1K" },
+  { value = "1.5K", label = "1.5K" },
+  { value = "2K", label = "2K" },
+]
+default = "auto"
+
+[params.prompt_priority]
+label = "Prompt Priority"
+type = "select"
+options = [
+  { value = "standard", label = "standard" },
+  { value = "fast", label = "fast" },
+]
+default = "standard"
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+options = [
+  { value = "jpeg", label = "jpeg" },
+  { value = "png", label = "png" },
+]
+default = "jpeg"

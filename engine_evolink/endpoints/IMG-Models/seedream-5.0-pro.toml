@@ -29,30 +29,30 @@ options = [
 [params.quality]
 label = "Quality"
 type = "select"
-default = "1K"
 options = [
-  { value = "1K",   label = "1K · Fast" },
+  { value = "1K", label = "1K · Fast" },
   { value = "1.5K", label = "1.5K · Balanced" },
-  { value = "2K",   label = "2K · High Quality" },
+  { value = "2K", label = "2K · High Quality" },
 ]
+default = "1K"
 
 [params.prompt_priority]
 label = "Prompt Priority"
 type = "select"
-default = "standard"
 options = [
   { value = "standard", label = "Standard" },
-  { value = "fast",     label = "Fast" },
+  { value = "fast", label = "Fast" },
 ]
+default = "standard"
 
 [params.output_format]
 label = "Output Format"
 type = "select"
-default = "jpeg"
 options = [
+  { value = "png", label = "PNG · Lossless" },
   { value = "jpeg", label = "JPEG · Default" },
-  { value = "png",  label = "PNG · Lossless" },
 ]
+default = "jpeg"
 
 [params.watermark]
 label = "Watermark"
@@ -63,9 +63,9 @@ hidden = true
 [params.background]
 label = "Background"
 type = "select"
-default = "opaque"
-hidden = true
 options = [
-  { value = "opaque",      label = "Opaque · Default" },
+  { value = "opaque", label = "Opaque · Default" },
   { value = "transparent", label = "Transparent" },
 ]
+default = "opaque"
+hidden = true

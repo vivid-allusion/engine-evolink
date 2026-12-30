@@ -1,0 +1,36 @@
+id = "nano-banana-2-lite-beta"
+label = "nano-banana-2-lite-beta"
+category = "IMG"
+platform = "evolink"
+endpoint = "nano-banana-2-lite-beta"
+description = "Evolink nano-banana-2-lite-beta. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1:1", label = "1:1" },
+  { value = "1:4", label = "1:4" },
+  { value = "4:1", label = "4:1" },
+  { value = "1:8", label = "1:8" },
+  { value = "8:1", label = "8:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "21:9", label = "21:9" },
+]
+default = "auto"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+]
+default = "1K"

@@ -1,0 +1,10 @@
+id = "wan2.5-image-to-image"
+label = "wan2.5-image-to-image"
+category = "IMG"
+platform = "evolink"
+endpoint = "wan2.5-image-to-image"
+description = "Evolink wan2.5-image-to-image. Asynchronous task API."
+
+[params.n]
+label = "N"
+type = "integer"

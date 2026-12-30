@@ -1,0 +1,37 @@
+id = "gpt-image-1.5"
+label = "gpt-image-1.5"
+category = "IMG"
+platform = "evolink"
+endpoint = "gpt-image-1.5"
+description = "Evolink gpt-image-1.5. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "1024x1024", label = "1024x1024" },
+  { value = "1024x1536", label = "1024x1536" },
+  { value = "1536x1024", label = "1536x1024" },
+]
+default = "1:1"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+default = "high"
+
+[params.n]
+label = "N"
+type = "select"
+options = [
+  { value = 1, label = "1" },
+]
+default = 1

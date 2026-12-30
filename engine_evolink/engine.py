@@ -90,7 +90,7 @@ class Engine(EvolinkPayloadBuilder):
             expected = dest_dir / f"{ts}-{stem}-{idx}{ext}"
 
             prompt = f"{self._prefix}{item.prompt}{self._suffix}".strip()
-            if not prompt:
+            if not prompt and self._profile.get("prompt") != "none":
                 results.append(error_result(
                     self, item, idx, total, media_type, expected, "empty_prompt",
                     "Empty prompt after applying prefix/suffix", prompt=prompt,
@@ -284,6 +284,8 @@ class Engine(EvolinkPayloadBuilder):
             (b"ID3", ".mp3"),
             (b"OggS", ".ogg"),
             (b"fLaC", ".flac"),
+            (b"<svg", ".svg"),
+            (b"<?xml", ".svg"),
         ):
             if data.startswith(magic):
                 return ext

@@ -8,14 +8,16 @@ description = "Alibaba Qwen Image 3.0 Pro. Text-to-image and image-to-image/edit
 [params.n]
 label = "Number of Images"
 type = "integer"
+min = 1
+max = 6
 default = 1
 optional = true
 
 [params.negative_prompt]
 label = "Negative Prompt"
 type = "text"
-optional = true
 default = ""
+optional = true
 
 [params.size]
 label = "Aspect Ratio"
@@ -41,11 +43,11 @@ options = [
 [params.quality]
 label = "Quality"
 type = "select"
-default = "1K"
 options = [
   { value = "1K", label = "1K · Standard" },
   { value = "2K", label = "2K · High Quality" },
 ]
+default = "1K"
 
 [params.prompt_extend]
 label = "Prompt Extension"
@@ -62,5 +64,7 @@ hidden = true
 [params.seed]
 label = "Random Seed"
 type = "integer"
-optional = true
+min = 0
+max = 2147483647
 hidden = true
+optional = true

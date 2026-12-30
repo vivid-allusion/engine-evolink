@@ -1,0 +1,37 @@
+id = "qwen-image-edit-plus"
+label = "qwen-image-edit-plus"
+category = "IMG"
+platform = "evolink"
+endpoint = "qwen-image-edit-plus"
+description = "Evolink qwen-image-edit-plus. Asynchronous task API."
+
+[params.n]
+label = "N"
+type = "integer"
+min = 1
+max = 6
+default = 1
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+
+[params.size]
+label = "Size"
+type = "text"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = true
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647

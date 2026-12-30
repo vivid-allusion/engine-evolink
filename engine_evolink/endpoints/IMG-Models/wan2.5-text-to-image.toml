@@ -1,0 +1,19 @@
+id = "wan2.5-text-to-image"
+label = "wan2.5-text-to-image"
+category = "IMG"
+platform = "evolink"
+endpoint = "wan2.5-text-to-image"
+description = "Evolink wan2.5-text-to-image. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "text"
+
+[params.n]
+label = "N"
+type = "integer"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = true

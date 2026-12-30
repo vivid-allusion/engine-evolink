@@ -1,0 +1,156 @@
+"""Rewrite IMG-Models from Evolink's image API reference.
+
+    python scripts/refresh_models.py                # fetches evolink.ai (no key)
+    python scripts/refresh_models.py --docs DIR     # reads DIR/docs/llms.txt, DIR/pricing.json and the files it lists
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import ssl
+import sys
+import tomllib
+import urllib.request
+from pathlib import Path
+
+import certifi
+
+ROOT = Path(__file__).resolve().parent.parent
+IMG = ROOT / "engine_evolink" / "endpoints" / "IMG-Models"
+SITE, PRICING = "https://evolink.ai", "https://api.evolink.ai/web/api/models/pricing"
+PLAIN = {"string", "integer", "number", "boolean"}
+NOT_SETTINGS = {"model", "prompt", "callback_url", "model_params", "task_id"}
+KEPT = ("hidden", "optional", "description", "note")
+
+
+def reader(folder: Path | None):
+    def read(rel: str) -> str:
+        if folder:
+            return (folder / rel).read_text(encoding="utf-8")
+        url = PRICING if rel == "pricing.json" else f"{SITE}/{rel}"
+        context = ssl.create_default_context(cafile=certifi.where())
+        with urllib.request.urlopen(url, timeout=60, context=context) as stream:
+            return stream.read().decode("utf-8")
+    return read
+
+
+def resolve(doc: dict, schema: dict) -> dict:
+    while "$ref" in schema or len(schema.get("allOf", ())) == 1:
+        schema = doc["components"]["schemas"][schema["$ref"].split("/")[-1]] if "$ref" in schema else schema["allOf"][0]
+    return schema
+
+
+def request(doc: dict) -> tuple[dict, dict]:
+    """Properties of the request and of its model_params."""
+    body = list(doc["paths"].values())[0]["post"]["requestBody"]["content"]["application/json"]["schema"]
+    top = resolve(doc, body)
+    props = {k: resolve(doc, v) for k, v in top.get("properties", {}).items()}
+    nested = props.get("model_params", {})
+    return props, {k: resolve(doc, v) for k, v in nested.get("properties", {}).items()}
+
+
+def settings(props: dict, nested: dict) -> dict:
+    """The plain settings a person can choose: no links, no prompt."""
+    found = {}
+    for prefix, group in (("", props), ("model_params.", nested)):
+        for name, spec in group.items():
+            if name not in NOT_SETTINGS and not name.endswith(("_url", "_urls")) and (spec.get("type") in PLAIN or "enum" in spec):
+                found[prefix + name] = spec
+    return found
+
+
+def image_models(read) -> dict[str, dict]:
+    """{model: reference file} of every image model Evolink sells, less the Midjourney steps that need an earlier job."""
+    sold = {r["model_name"] for r in json.loads(read("pricing.json"))["data"] if not r.get("alias_of")}
+    found = {}
+    for link in re.findall(r"\((/docs/en/api-manual/image-series/[^)]*\.json)\)", read("docs/llms.txt")):
+        doc = json.loads(read(link.lstrip("/")))
+        body = resolve(doc, list(doc["paths"].values())[0]["post"]["requestBody"]["content"]["application/json"]["schema"])
+        model = resolve(doc, body["properties"]["model"])
+        if {"task_id", "canvas"} & set(resolve(doc, body["properties"].get("model_params", {})).get("required", ())):
+            continue
+        for name in model.get("enum") or [model.get("default")]:
+            if name == model.get("default") or name in sold:
+                found[name] = doc
+    return dict(sorted(found.items()))
+
+
+def value(v) -> str:
+    return json.dumps(v, ensure_ascii=False)
+
+
+def param(name: str, spec: dict, old: dict) -> dict:
+    """One setting: Evolink's type, choices, range and default; the old file's words."""
+    if "enum" not in spec and old.get("type") == "select":
+        return old  # Evolink gives no list; the hand-made one stays
+    new = {"label": old.get("label") or name.removeprefix("model_params.").replace("_", " ").title()}
+    default = spec.get("default", old.get("default"))
+    if "enum" in spec:
+        labels = {o["value"]: o.get("label") for o in old.get("options", ())}
+        new["type"] = "select"
+        new["options"] = [{"value": v, "label": labels.get(v) or str(v)} for v in spec["enum"]]
+        if default not in spec["enum"]:
+            default = spec["enum"][0]
+    elif spec["type"] == "boolean":
+        new["type"] = "boolean"
+        default = default if isinstance(default, bool) else False
+    elif spec["type"] == "string":
+        new["type"] = "text"
+    else:
+        new["type"] = spec["type"]
+        for key, bound in (("min", "minimum"), ("max", "maximum")):
+            if bound in spec:
+                new[key] = spec[bound]
+        if isinstance(default, bool) or not isinstance(default, int | float) or not (
+                new.get("min", default) <= default <= new.get("max", default)):
+            default = None
+    if default is not None:
+        new["default"] = default
+    for key in KEPT:
+        if key in old:
+            new[key] = old[key]
+    return new
+
+
+def render(endpoint: str, doc: dict, old: dict) -> tuple[str, str]:
+    props, nested = request(doc)
+    ident = old.get("id") or endpoint
+    general = dict(old.get("general", {}))
+    if "prompt" not in props:
+        general["prompt"] = "none"
+    lines = [f"id = {value(ident)}", f"label = {value(old.get('label') or endpoint)}", 'category = "IMG"',
+             'platform = "evolink"', f"endpoint = {value(endpoint)}",
+             f"description = {value(old.get('description') or f'Evolink {endpoint}. Asynchronous task API.')}"]
+    if general:
+        lines += ["", "[general]", *(f"{k} = {value(v)}" for k, v in general.items())]
+    for name, spec in settings(props, nested).items():
+        p = param(name, spec, old.get("params", {}).get(name, {}))
+        lines += ["", f"[params.{value(name) if '.' in name else name}]"]
+        for key, v in p.items():
+            if key == "options":
+                lines += ["options = [", *(f"  {{ value = {value(o['value'])}, label = {value(o['label'])} }}," for o in v), "]"]
+            else:
+                lines.append(f"{key} = {value(v)}")
+    return ident, "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--docs", type=Path, metavar="DIR", help="folder holding docs/llms.txt, pricing.json and the reference files")
+    models = image_models(reader(parser.parse_args().docs))
+    if not models:
+        sys.exit("no image models found; nothing changed")
+    olds = {d["endpoint"]: d for d in (tomllib.loads(f.read_text(encoding="utf-8")) for f in IMG.glob("*.toml"))}
+    # Everything is rendered before anything is removed, so a failed run leaves the list as it was.
+    files = dict(render(endpoint, doc, olds.get(endpoint, {})) for endpoint, doc in models.items())
+    for old in IMG.glob("*.toml"):
+        old.unlink()
+    for ident, text in files.items():
+        (IMG / f"{ident}.toml").write_text(text, encoding="utf-8", newline="\n")
+    print(f"{len(files)} IMG models written")
+
+
+if __name__ == "__main__":
+    main()

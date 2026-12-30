@@ -1,0 +1,15 @@
+id = "mj-v7-retexture"
+label = "mj-v7-retexture"
+category = "IMG"
+platform = "evolink"
+endpoint = "mj-v7-retexture"
+description = "Evolink mj-v7-retexture. Asynchronous task API."
+
+[params."model_params.speed"]
+label = "Speed"
+type = "select"
+options = [
+  { value = "fast", label = "fast" },
+  { value = "turbo", label = "turbo" },
+]
+default = "fast"

@@ -1,0 +1,9 @@
+id = "mj-v8.1-remove-bg"
+label = "mj-v8.1-remove-bg"
+category = "IMG"
+platform = "evolink"
+endpoint = "mj-v8.1-remove-bg"
+description = "Evolink mj-v8.1-remove-bg. Asynchronous task API."
+
+[general]
+prompt = "none"

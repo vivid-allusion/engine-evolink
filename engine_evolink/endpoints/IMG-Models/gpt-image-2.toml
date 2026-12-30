@@ -33,43 +33,47 @@ options = [
 [params.resolution]
 label = "Resolution"
 type = "select"
-default = "1K"
 options = [
   { value = "1K", label = "1K · Standard" },
   { value = "2K", label = "2K · High Quality" },
   { value = "4K", label = "4K · Maximum" },
 ]
+default = "1K"
 
 [params.quality]
 label = "Quality"
 type = "select"
-default = "medium"
 options = [
-  { value = "low",    label = "Low · Fast" },
+  { value = "low", label = "Low · Fast" },
   { value = "medium", label = "Medium · Default" },
-  { value = "high",   label = "High · Best Quality" },
+  { value = "high", label = "High · Best Quality" },
 ]
+default = "medium"
 
 [params.background]
 label = "Background"
 type = "select"
-default = "opaque"
-hidden = true
 options = [
-  { value = "opaque",      label = "Opaque · Default" },
+  { value = "opaque", label = "Opaque · Default" },
   { value = "transparent", label = "Transparent" },
 ]
+default = "opaque"
+hidden = true
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+  { value = "webp", label = "webp" },
+]
+default = "png"
 
 [params.n]
 label = "Number of Images"
 type = "integer"
+min = 1
+max = 10
 default = 1
 optional = true
-
-[params.mask_url]
-label = "Mask Image URL"
-type = "text"
-optional = true
-hidden = true
-default = ""
-description = "URL of the mask image for targeted editing"

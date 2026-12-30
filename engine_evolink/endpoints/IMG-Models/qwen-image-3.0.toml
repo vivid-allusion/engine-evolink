@@ -1,0 +1,47 @@
+id = "qwen-image-3.0"
+label = "qwen-image-3.0"
+category = "IMG"
+platform = "evolink"
+endpoint = "qwen-image-3.0"
+description = "Evolink qwen-image-3.0. Asynchronous task API."
+
+[params.n]
+label = "N"
+type = "integer"
+min = 1
+max = 6
+default = 1
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+
+[params.size]
+label = "Size"
+type = "text"
+default = "auto"
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+]
+default = "1K"
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647

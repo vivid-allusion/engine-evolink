@@ -1,0 +1,43 @@
+id = "minimax-h3-image-highspeed"
+label = "minimax-h3-image-highspeed"
+category = "IMG"
+platform = "evolink"
+endpoint = "minimax-h3-image-highspeed"
+description = "Evolink minimax-h3-image-highspeed. Asynchronous task API."
+
+[params.size]
+label = "Size"
+type = "text"
+default = "auto"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+default = "2K"
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+options = [
+  { value = "jpeg", label = "jpeg" },
+  { value = "png", label = "png" },
+  { value = "webp", label = "webp" },
+]
+default = "jpeg"
+
+[params.n]
+label = "N"
+type = "integer"
+min = 1
+max = 10
+default = 1
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = true

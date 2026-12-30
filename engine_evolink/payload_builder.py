@@ -41,7 +41,8 @@ class EvolinkPayloadBuilder:
     def _build_task_payload(self, params: dict, prompt: str, item: InputFile, endpoint: str) -> dict:
         payload = self._split_nested(params, {"prompt_prefix", "prompt_suffix"})
         payload["model"] = endpoint
-        payload["prompt"] = prompt
+        if self._profile.get("prompt") != "none":
+            payload["prompt"] = prompt
         ref_key = self._reference_param(endpoint)
         if item.reference_urls and ref_key == "image_start":
             payload["image_start"] = item.reference_urls[0]

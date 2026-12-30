@@ -1,0 +1,24 @@
+id = "mj-v8.2"
+label = "mj-v8.2"
+category = "IMG"
+platform = "evolink"
+endpoint = "mj-v8.2"
+description = "Evolink mj-v8.2. Asynchronous task API."
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "standard", label = "standard" },
+  { value = "hd", label = "hd" },
+]
+default = "standard"
+
+[params."model_params.speed"]
+label = "Speed"
+type = "select"
+options = [
+  { value = "draft", label = "draft" },
+  { value = "fast", label = "fast" },
+]
+default = "fast"

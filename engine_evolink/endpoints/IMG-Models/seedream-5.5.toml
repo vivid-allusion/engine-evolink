@@ -29,19 +29,43 @@ options = [
 [params.quality]
 label = "Quality"
 type = "select"
-default = "2K"
 options = [
   { value = "1K", label = "1K" },
   { value = "1.5K", label = "1.5K" },
   { value = "2K", label = "2K · Standard" },
   { value = "3K", label = "3K · High Quality" },
 ]
+default = "1K"
 
 [params.prompt_priority]
 label = "Prompt Priority"
 type = "select"
-default = "standard"
-hidden = true
 options = [
   { value = "standard", label = "Standard" },
 ]
+default = "standard"
+hidden = true
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+]
+default = "png"
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false
+
+[params.background]
+label = "Background"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "transparent", label = "transparent" },
+  { value = "opaque", label = "opaque" },
+]
+default = "auto"
