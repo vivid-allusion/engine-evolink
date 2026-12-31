@@ -1,0 +1,33 @@
+id = "grok-4.6"
+label = "grok-4.6"
+category = "TXT"
+platform = "evolink"
+endpoint = "grok-4.6"
+description = "grok-4.6 via Evolink.AI. OpenAI-compatible chat completions (synchronous)."
+
+[params.max_tokens]
+label = "Max Tokens"
+type = "integer"
+
+[params.reasoning_effort]
+label = "Reasoning Effort"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+]
+default = "high"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+
+[params.top_p]
+label = "Top P"
+type = "number"
+
+[params.prompt_cache_key]
+label = "Prompt Cache Key"
+type = "text"

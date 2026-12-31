@@ -1,0 +1,54 @@
+id = "MiniMax-M3-vision"
+label = "MiniMax-M3"
+category = "VISION"
+platform = "evolink"
+endpoint = "MiniMax-M3"
+description = "MiniMax-M3 via Evolink.AI. OpenAI-compatible chat completions (synchronous), accepts pictures."
+
+[params.reasoning_effort]
+label = "Reasoning Effort"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "max", label = "max" },
+]
+default = "low"
+
+[params."thinking.type"]
+label = "Thinking.Type"
+type = "select"
+options = [
+  { value = "adaptive", label = "adaptive" },
+  { value = "disabled", label = "disabled" },
+]
+default = "adaptive"
+
+[params.reasoning_split]
+label = "Reasoning Split"
+type = "boolean"
+default = false
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+
+[params.top_p]
+label = "Top P"
+type = "number"
+max = 1
+default = 0.95
+
+[params.max_completion_tokens]
+label = "Max Completion Tokens"
+type = "integer"
+min = 1
+max = 524288
+
+[params.max_tokens]
+label = "Max Tokens"
+type = "integer"
+min = 1

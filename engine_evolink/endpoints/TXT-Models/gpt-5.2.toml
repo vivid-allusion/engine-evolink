@@ -1,0 +1,81 @@
+id = "gpt-5.2"
+label = "gpt-5.2"
+category = "TXT"
+platform = "evolink"
+endpoint = "gpt-5.2"
+description = "gpt-5.2 via Evolink.AI. OpenAI-compatible chat completions (synchronous)."
+
+[params.max_completion_tokens]
+label = "Max Completion Tokens"
+type = "integer"
+
+[params.reasoning_effort]
+label = "Reasoning Effort"
+type = "select"
+options = [
+  { value = "none", label = "none" },
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+]
+default = "none"
+
+[params.verbosity]
+label = "Verbosity"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+default = "low"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+min = 0
+max = 2
+
+[params.top_p]
+label = "Top P"
+type = "number"
+min = 0
+max = 1
+
+[params.frequency_penalty]
+label = "Frequency Penalty"
+type = "number"
+min = -2
+max = 2
+
+[params.presence_penalty]
+label = "Presence Penalty"
+type = "number"
+min = -2
+max = 2
+
+[params.prompt_cache_key]
+label = "Prompt Cache Key"
+type = "text"
+
+[params."prompt_cache_options.ttl"]
+label = "Prompt Cache Options.Ttl"
+type = "select"
+options = [
+  { value = "30m", label = "30m" },
+]
+default = "30m"
+
+[params."prompt_cache_options.mode"]
+label = "Prompt Cache Options.Mode"
+type = "select"
+options = [
+  { value = "implicit", label = "implicit" },
+  { value = "explicit", label = "explicit" },
+]
+default = "implicit"
+
+[params.seed]
+label = "Seed"
+type = "integer"

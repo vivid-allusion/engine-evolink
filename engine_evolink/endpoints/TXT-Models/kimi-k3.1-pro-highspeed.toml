@@ -1,0 +1,60 @@
+id = "kimi-k3.1-pro-highspeed"
+label = "kimi-k3.1-pro-highspeed"
+category = "TXT"
+platform = "evolink"
+endpoint = "kimi-k3.1-pro-highspeed"
+description = "kimi-k3.1-pro-highspeed via Evolink.AI. OpenAI-compatible chat completions (synchronous)."
+
+[params.max_completion_tokens]
+label = "Max Completion Tokens"
+type = "integer"
+min = 1
+max = 1048576
+default = 131072
+
+[params.reasoning_effort]
+label = "Reasoning Effort"
+type = "select"
+options = [
+  { value = "low", label = "low" },
+  { value = "high", label = "high" },
+  { value = "max", label = "max" },
+  { value = "medium", label = "medium" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "minimal", label = "minimal" },
+  { value = "none", label = "none" },
+]
+default = "max"
+
+[params."prompt_cache_options.mode"]
+label = "Prompt Cache Options.Mode"
+type = "select"
+options = [
+  { value = "implicit", label = "implicit" },
+]
+default = "implicit"
+
+[params."prompt_cache_options.ttl"]
+label = "Prompt Cache Options.Ttl"
+type = "select"
+options = [
+  { value = "5m", label = "5m" },
+  { value = "1h", label = "1h" },
+]
+default = "5m"
+
+[params.max_tokens]
+label = "Max Tokens"
+type = "integer"
+min = 1
+max = 1048576
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0.95
